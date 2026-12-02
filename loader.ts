@@ -1,3 +1,4 @@
 import * as Day1 from './days/1/index.ts';
+import * as Day2 from './days/2/index.ts';
 
-export { Day1 }
+export { Day1, Day2 }
