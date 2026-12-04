@@ -6,7 +6,7 @@ type SquarePoints = [
     Point
 ];
 
-const { Input } = await import('./input.ts');
+import { Input } from './input.ts';
 
 const GetPoints = (tl: Point, rise: number, run: number): SquarePoints => {
     return [

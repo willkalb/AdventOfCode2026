@@ -1,4 +1,4 @@
-const { Input } = await import('./input.ts');
+import { Input } from './input.ts';
 const waypoints: Array<string> = 'roygbv'.split('');
 
 const CalcDist = (program: string | string[]): number => {

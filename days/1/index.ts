@@ -5,7 +5,7 @@ type Day1_Entries = [
     ...Array<[number, number]>
 ];
 
-const { Input } = await import('./input.ts');
+import { Input } from './input.ts';
 
 const d: {[key: number]: number} = {};
 for (const n of Input) {
