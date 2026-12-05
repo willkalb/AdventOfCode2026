@@ -4,7 +4,8 @@
   "description": "",
   "main": "app.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "create-image": "docker build -t adventofcode2026 .",
+    "run": "node app.ts"
   },
   "repository": {
     "type": "git",
