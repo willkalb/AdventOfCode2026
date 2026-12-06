@@ -5,7 +5,8 @@
   "main": "app.ts",
   "scripts": {
     "create-image": "docker build -t adventofcode2026 .",
-    "run": "node app.ts"
+    "create-container": "docker container create adventofcode2026 .",
+    "dev": "docker build -t adventofcode2026 . && docker run --rm -it adventofcode2026"
   },
   "repository": {
     "type": "git",
@@ -18,5 +19,8 @@
   "bugs": {
     "url": "https://github.com/willkalb/AdventOfCode2026/issues"
   },
-  "homepage": "https://github.com/willkalb/AdventOfCode2026#readme"
+  "homepage": "https://github.com/willkalb/AdventOfCode2026#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
 }
