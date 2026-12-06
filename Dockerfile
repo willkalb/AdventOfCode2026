@@ -11,8 +11,6 @@ COPY tsconfig*.json ./
 # Copy local directories to the current local directory of our docker image (/app)
 COPY ./ ./
 
-ENV DAY=5
-
 # Install node packages, install serve, build the app, and remove dependencies at the end
 #COPY .npmrc .
 # RUN npm ci \

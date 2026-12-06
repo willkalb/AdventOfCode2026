@@ -6,7 +6,7 @@
   "scripts": {
     "create-image": "docker build -t adventofcode2026 .",
     "create-container": "docker container create adventofcode2026 .",
-    "dev": "docker build -t adventofcode2026 . && docker run --rm -it adventofcode2026"
+    "dev": "docker build -t adventofcode2026 . && docker run --env-file=.env --rm -it adventofcode2026"
   },
   "repository": {
     "type": "git",
