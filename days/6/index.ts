@@ -48,6 +48,14 @@ const GetTouches = (gs: Array<Array<number> | undefined>, neighbors: Array<numbe
 }
 
 const Q1 = (gs: Array<Array<number>>): number => {
+    /*
+    To reach the center from the corner, the number of steps is equal to the width of the square - 1.
+    In the example, the square is 3 wide, so to reach the center from the corner, it takes 2 steps.
+
+    For each corner, pathfind all the numbers you can reach with the given steps.
+    The number that appears in each Set is the center.
+    */
+
     let d: number = Math.sqrt(gs.filter(v => v != undefined).length);
     let corners: Array<Array<number>> = gs.filter(v => v != undefined && v.length == 2) as Array<Array<number>>;
     let touches = corners.map(c => GetTouches(gs, c, d - 1)) as Array<Set<number>>;
@@ -111,48 +119,26 @@ const Q2 = (gs: Array<Array<number>>): string => {
 
     use pen and paper to see how 1, 2, and 3 coords line up with where they need to be
     console.log(one, two, thr)
-    determined I need a rotate clockwise, and an x and y translation
+    determined I need a rotate clockwise, and translate x, y by 19, 26
     */
-
-    let grid2: Array<Array<number>> = []
-    for (let y = 0; y < grid.length; y++) {
-        grid2[y] = [];
-    }
-
-    for (let y = 0; y < grid.length; y++) {
-        for (let x = 0; x < grid[y]!.length; x++) {
-            grid2[x]![(-y + d)] = grid[y]![x]!;
-        }
-    }
-
-    /*
-    for (let y = 0; y < grid2.length; y++) {
-        for (let x = 0; x < grid2[y]!.length; x++) {
-            if (grid2[y]![x] == 1) one = [x, y]
-            if (grid2[y]![x] == 2) two = [x, y]
-            if (grid2[y]![x] == 3) thr = [x, y]
-        }
-    }
     
-    get x and y offset from aoc
-    console.log(one, two, thr)
-    [19, 26]
-    */
-
-    //get indices from 2026 and apply offsets
-    let year: [number, number] = [-1, -1];
-    finalfor: for (let y = 0; y < grid2.length; y++) {
-        for (let x = 0; x < grid2[y]!.length; x++) {
-            if (grid2[y]![x] == 2026) {
-                year = [x, y];
+    const target: number = 2026;
+    let target_coords: [number, number] = [-1, -1];
+    finalfor: for (let y = 0; y < grid.length; y++) {
+        for (let x = 0; x < grid[y]!.length; x++) {
+            if (grid[y]![x] == target) {
+                target_coords = [x, y];
                 break finalfor;
             }
         }
     }
 
-    year = [year[0] + 19, year[1] + 26];
+    //rotate (translate to account for rotation around axis)
+    target_coords = [(-target_coords[1] + d), target_coords[0]];
+    //translate
+    target_coords = [target_coords[0] + 19, target_coords[1] + 26];
 
-    return year.join(',');
+    return target_coords.join(',');
 }
 
 const Exec = (): void => {
