@@ -1,7 +1,7 @@
 import { Input } from './input.ts';
 
-const BuildSpecs = (): Array<Array<number> | undefined> => {
-    let specs: Array<Array<number> | undefined> = [];
+const BuildSpecs = (): Array<Array<number>> => {
+    let specs: Array<Array<number>> = [];
     for (let line of Input) {
         let [source, dest] = line.split('-') as [string, string];
         if (source == undefined) continue;
@@ -13,7 +13,7 @@ const BuildSpecs = (): Array<Array<number> | undefined> => {
             continue;
         }
         
-        a_dest.forEach(n => specs[n_source]?.push(n));    
+        a_dest.forEach(n => specs[n_source]!.push(n));    
     }
 
     for (let [i, v] of specs.entries()) {
@@ -47,7 +47,7 @@ const GetTouches = (gs: Array<Array<number> | undefined>, neighbors: Array<numbe
     }
 }
 
-const Q1 = (gs: Array<Array<number> | undefined>): number => {
+const Q1 = (gs: Array<Array<number>>): number => {
     let d: number = Math.sqrt(gs.filter(v => v != undefined).length);
     let corners: Array<Array<number>> = gs.filter(v => v != undefined && v.length == 2) as Array<Array<number>>;
     let touches = corners.map(c => GetTouches(gs, c, d - 1)) as Array<Set<number>>;
@@ -58,7 +58,7 @@ const Q1 = (gs: Array<Array<number> | undefined>): number => {
     return center;
 }
 
-const Q2 = (gs: Array<Array<number> | undefined>): string => {
+const Q2 = (gs: Array<Array<number>>): string => {
     const d: number = Math.sqrt(gs.filter(v => v != undefined).length);
 
     let cl: Array<number> = gs.filter(v => v != undefined && v.length == 2)[0] as Array<number>;
@@ -156,7 +156,7 @@ const Q2 = (gs: Array<Array<number> | undefined>): string => {
 }
 
 const Exec = (): void => {
-    let grid_specs: Array<Array<number> | undefined> = BuildSpecs();
+    let grid_specs: Array<Array<number>> = BuildSpecs();
 
     console.log(Q1(grid_specs));
     console.log(Q2(grid_specs));
