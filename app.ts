@@ -1,6 +1,8 @@
 import Timer from './timer.ts';
 import Exec, * as Days from './loader.ts'
 
+console.log(`Running day ${process.env.DAY}`)
+
 const t = Timer();
 
 t.Start();
